@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<meta name="viewport" content="width = device-width, user-scalable = no" />
+		<title>The DailyDigi iOS App | Out to Lunch Productions</title>
+
+		<!--[if lt IE 9]>
+		<script src="dist/html5shiv.js"></script>
+		<![endif]-->
+
+		<link rel="stylesheet" href="css/style.css" type="text/css" media="screen" />
+		<link rel="shortcut icon" href="images/favicon.ico" />
+
+		<meta name="description" content="Fully native, snappy UI and custom layouts tailored to the client's specific needs." />
+		<link rel="canonical" href="/dailydigi-ios.html" />
+
+	</head>
+	<body>
+
+
+		<header>
+
+			<div class="wrapper">
+
+				<a href="/"><img src="images/otl-color.png" srcset="images/otl-color@2x.png 2x" class="logo" alt="Out to Lunch Productions: Silly name. Serious software." /></a>
+
+			</div>
+
+		</header>
+		<div class="clr"></div>		<section class="content">
+			<div class="wrapper">
+
+									<article class="col grid_8 inset_2 alpha omega">
+				<h1>The DailyDigi iOS App</h1>
+								<section class="page-content">
+					<p><a href="http://itunes.apple.com/us/artist/the-dailydigi/id536559734">This app</a> uses a series of customized JSON cache files to create content that can be saved and viewed natively on the device.</p>
+
+<p>I was excited to have the chance to work with <a href="dailydigi-member.html">Steph Clay of The DailyDigi</a> again. She&#8217;s really fantastic.</p>
+
+<p>The app is broken down into three sections: <strong>Challenge Me</strong>, <strong>News</strong>, and <strong>My Inspiration</strong>.</p>
+
+<h2>Challenge Me</h2>
+
+<p>Scrapbookers like to scrapbook, but (as with any hobbyist) a little motivation every now and again can work wonders.</p>
+
+<p>The Challenge feature of the app generates a random set of conditions that the user must use to complete a layout. When they&#8217;re finished, the user can upload a picture of their composition to the group Flickr feed and save their <strong>Completed Challenge</strong>.</p>
+
+<p>It&#8217;s fun, and there&#8217;s a cool little flip animation when the challenge conditions are revealed.</p>
+
+<h2>News</h2>
+
+<p>I wrote a little function that hooks into the WordPress sites for The DailyDigi and The DigiShow. It outputs a flat JSON cache file whenever either site is updated. That way, no matter how many millions of people wind up using the app, it won&#8217;t impact server performance.</p>
+
+<p>Optimism the key to success, people.</p>
+
+<p>Anyway, each JSON object contains all the data necessary for the iOS 5 JSON parser, and each news item is constructed on demand.</p>
+
+<h2>My Inspiration</h2>
+
+<p>All news items and Flickr pictures can be saved in the My Inspiration section for later viewing. I used the fantastic <a href="https://github.com/AlanQuatermain/AQGridView">AQGridView</a> for this, since no built-in iOS 5 frameworks really support this kind of layout.</p>
+
+<p>The app is free, and is <a href="http://itunes.apple.com/us/artist/the-dailydigi/id536559734">currently available for download</a>.</p>
+				</section>
+			</article>
+			<div class="clr"></div>
+
+
+			</div>
+		</section>
+<div class="clr"></div>
+
+			<footer style="background-color: #A1A5BB; padding: 60px 0; text-align: center;"><a href="/"><img src="images/otl-gray.png" srcset="images/otl-gray@2x.png 2x" width="300" alt="Out to Lunch Productions" /></a><p>Silly name. Serious software.</p><p><a href="mailto:hello@out-to-lunch.pro">hello@out-to-lunch.pro</a></p></footer>
+
+		<script src="js/main.js"></script>
+	</body>
+
+</html>

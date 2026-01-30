@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<meta name="viewport" content="width = device-width, user-scalable = no" />
+		<title>Capturing Magic iOS Apps | Out to Lunch Productions</title>
+		
+				
+		<!--[if lt IE 9]>
+		<script src="dist/html5shiv.js"></script>
+		<![endif]-->
+		
+		<link rel="stylesheet" href="http://outtolunchproductions.com/wp-content/themes/otl/style.css" type="text/css" media="screen" /><!-- Page stylesheet -->
+		<link rel="shortcut icon" href="http://outtolunchproductions.com/wp-content/themes/otl/favicon.ico" />
+		<script type="text/javascript" src="http://use.typekit.com/chx5mfm.js"></script>
+		<script type="text/javascript">try{Typekit.load();}catch(e){}</script>
+
+
+		<link rel="alternate" type="application/rss+xml" title="Out to Lunch Productions &raquo; Capturing Magic iOS Apps Comments Feed" href="http://outtolunchproductions.com/capturing-magic/feed/" />
+<script type='text/javascript' src='http://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js?ver=3.4.1'></script>
+<link rel='prev' title='The Minimal Bond' href='http://outtolunchproductions.com/the-minimal-bond/' />
+<link rel='shortlink' href='http://outtolunchproductions.com/?p=187' />
+
+<!-- All in One SEO Pack 1.6.14.6 by Michael Torbert of Semper Fi Web Design[183,248] -->
+<meta name="description" content="Location-based reminders for the most magical place(s) on Earth." />
+<link rel="canonical" href="http://outtolunchproductions.com/capturing-magic/" />
+<!-- /all in one seo pack -->
+	<style type="text/css">.recentcomments a{display:inline !important;padding:0 !important;margin:0 !important;}</style>
+		
+		<script src="http://outtolunchproductions.com/wp-content/themes/otl/scripts.js"></script>
+		<script type="text/javascript">
+		
+				</script>
+		
+
+	</head>
+	<body>
+	
+	
+		<header>
+		
+			<div class="wrapper">
+		
+				<a href="http://outtolunchproductions.com"><img src="http://outtolunchproductions.com/wp-content/themes/otl/images/logo.png" class="logo" alt="Out to Lunch Productions: Silly name. Serious websites." /></a>
+								
+			</div>
+			
+		</header>
+		<div class="clr"></div>		<section class="content">
+			<div class="wrapper">
+			
+									<article class="col grid_8 inset_2 alpha omega">
+				<h1>Capturing Magic iOS Apps</h1>
+								<section class="page-content">
+					<p>My <a href="http://thedailydigi.com">favorite client</a> came to me with this great idea for a photo reminder app. Not only does she run a successful digital scrapbooking community, but she’s also a total Disney fanatic.</p>
+
+<p>Disnophile? Disney-atic? I don’t know. I feel like there’s a proper term.</p>
+
+<p>Anyway, the idea was basically to build an app that would help people remember to take all of the pictures they want to get when they take their family to Disney. Initially, I doubted this was a problem, but it turns out when you have more than 3 people in your family, it becomes very difficult to remember anything anymore, let alone which ride is Timmy’s favorite and that, even though you’ve always meant to, you never seem to grab that photo of him in front of it.</p>
+
+<p>And that’s exactly what we built. For <a href="https://itunes.apple.com/us/app/capturing-magic-walt-disney/id579055573?mt=8">both</a> <a href="https://itunes.apple.com/us/app/capturing-magic-disneyland/id579053475?mt=8">coasts</a>.</p>
+
+<h2>What it does</h2>
+
+<p>You create vacations and add people to them. You then go through the <em>massive</em> list of Landmarks and Memories that the app is pre-loaded with, and you create photo op reminders to which you add people. During your trip to the park, you can access your list of photo ops, sorted by their proximity to you. If you get close enough to one you’ll get a notification.</p>
+
+<p>When you take a photo with the camera (or mark it as taken with Disney’s PhotoPass, or maybe you took it with your DSLR or something), the app makes a note of it and adds it to the Taken List, which you can email to yourself so you know where all the photos you took are, who was in them and what they’re of.</p>
+
+<div class="photo-group">
+
+<a href="http://outtolunchproductions.com/wp-content/uploads/2013/03/1-Vacations.jpg"><img src="http://outtolunchproductions.com/wp-content/uploads/2013/03/1-Vacations.jpg" alt="" title="Vacations" class="alignnone size-full wp-image-194" /></a>
+
+<a href="http://outtolunchproductions.com/wp-content/uploads/2013/03/Vacation-Editor.jpg"><img src="http://outtolunchproductions.com/wp-content/uploads/2013/03/Vacation-Editor.jpg" alt="" title="Vacation Editor" class="alignnone size-full wp-image-208" /></a>
+
+<div class="clr"></div>
+
+<a href="http://outtolunchproductions.com/wp-content/uploads/2013/03/3-Take-a-photo1.jpg"><img src="http://outtolunchproductions.com/wp-content/uploads/2013/03/3-Take-a-photo1.jpg" alt="" title="Take a photo" class="alignnone size-full wp-image-204" /></a>
+
+<a href="http://outtolunchproductions.com/wp-content/uploads/2013/03/4-Export-list.jpg"><img src="http://outtolunchproductions.com/wp-content/uploads/2013/03/4-Export-list.jpg" alt="" title="Export list"  class="alignnone size-full wp-image-196" /></a>
+
+</div>
+
+<p><br class="clr"/></p>
+
+<blockquote>
+  <p><strong>Screenshots</strong></p>
+  
+  <ol>
+  <li>The vacation selection screen (you can have more than one going at once, so feel free to plan way ahead). </li>
+  <li>The Vacation Editor, where you add people, cameras and photo ops to your vacation.</li>
+  <li>The Photo Op screen, where you add people to photo ops and take the pictures.</li>
+  <li>The Export List email, which is sort of the whole point of the app.</li>
+  </ol>
+</blockquote>
+
+<h2>Location, Location, Location</h2>
+
+<h3>Having fun with the CoreLocation API</h3>
+
+<p>The biggest problem for this app, I knew from the beginning, was going to be the location awareness stuff. It turns out that getting hyper-aware location updates constantly while the app is in the background is really tough, and for good reason. It’s a big hit on the battery life, so Apple has built the API specifically against the precise use-case I was trying to build.</p>
+
+<p>With the update that just shipped (late Feburary of 2013), the app now puts itself to sleep instead of letting the OS kill it, so the user is made aware that the app is turning off the location updates. This should guide the users’ expectations to be more in-line with reality.</p>
+
+<p><a href="http://outtolunchproductions.com/wp-content/uploads/2013/03/The-Map-View.jpg"><img src="http://outtolunchproductions.com/wp-content/uploads/2013/03/The-Map-View.jpg" alt="" title="The-Map-View" class="alignnone size-full wp-image-210" /></a></p>
+
+<blockquote>
+  <p>You can view your photo ops either by list-view (ordered by proximity) or by a map view, showing you all the ops you can quickly get right now.</p>
+  
+  <p>Green pins are ops that have been taken, red pins are still on your list.</p>
+</blockquote>
+
+<p>And that’s what I learned from all this; expectations are the first step towards disappointment, and managing user expectations is a huge part of the experience.</p>
+
+<p>I get the feeling that this is a hard lesson to learn, which might explain why it’s taken me so long to learn it.</p>
+
+<h2>An Object-Oriented Lifestyle</h2>
+
+<p>At some point during the development of this app, a switch in my brain flipped and I finally understood the concept of object-oriented programming. I don’t yet understand it well enough to explain what the difference is in English (or any other language), but it defintely upped my game.</p>
+
+<p>When I had to write the JobScout API for the iOS app, I ported most of the site functionality to an object-oriented structure. I just couldn’t live with the old system anymore; the way I saw code had changed, and there was no going back.</p>
+
+<p>If nothing else, that makes this entire project worth all the heartache and stress that comes with any non-trivial undertaking.</p>
+
+<h2>Why? Because we like you!</h2>
+
+<p>The journey from idea to App Store was around 5 months. Two updates have shipped since then, addressing some of the location awareness issues.</p>
+
+<p>I ship a lot of stuff, but most of my day is spent alone at a keyboard. I don’t really tweet, I don’t use Facebook very often, and so I don’t have access to a lot of feedback about my work, except when presenting it to a client or a user myself.</p>
+
+<p>But the Disney community is vibrant, and there are a few podcasts that have mentioned the app, and they’ve all been very complimentary. One person said that, at least visually, it was one of the best looking apps he’d ever seen.</p>
+
+<p>I’m always striving for “impressive”, but I’m as afflicted by the <a href="http://uxdesign.smashingmagazine.com/2012/02/14/designer-myopia-stop-designing-for-ourselves/">designer’s myopia</a> as much as anyone else. I forget that The User is a person that is probably mostly, if not completely, unlike me, and the products I build have to serve them, and while I do believe that my default position of &#8220;no, this isn&#8217;t good enough&#8221; is why I&#8217;m <em>at all</em> successful, I have to learn to let go and trust my users.</p>
+
+<p>I can&#8217;t believe how long I&#8217;ve missed such an obvious truth.</p>
+				</section>
+			</article>
+			<div class="clr"></div>
+			
+						
+			</div>
+		</section>
+<div class="clr"></div>
+<div class="divider"></div>
+<footer>
+	<div class="wrapper">
+	
+
+			
+		<div class="col grid_3 suffix_1 front-list alpha">
+			<h3>Some things I&#8217;ve built</h3>
+		
+			<ul class="portfolio">
+										<li><a href="http://outtolunchproductions.com/capturing-magic/">Capturing Magic iOS Apps</a></li>
+										<li><a href="http://outtolunchproductions.com/the-dailydigi-member-management-software/">The DailyDigi: Member Management</a></li>
+										<li><a href="http://outtolunchproductions.com/the-dailydigi-ios-app/">The DailyDigi iOS App</a></li>
+										<li><a href="http://outtolunchproductions.com/teclas-k-9-academy/">Tecla&#8217;s K-9 Academy</a></li>
+										<li><a href="http://outtolunchproductions.com/elk-house/">Elk House</a></li>
+										<li><a href="http://outtolunchproductions.com/beebebrahm/">Beebe/Brahm</a></li>
+							</ul>
+					
+
+				<h3 class="call-to-action"><a href="http://outtolunchproductions.com" class="call-to-action">Back to Portfolio</a></h3>
+			
+						
+			&nbsp;
+		</div>
+		
+		
+		
+		<div class="col grid_3 suffix_1 front-list">
+		
+		<h3>Pet projects</h3>
+			
+			<ul class="pet-projects">
+										<li>
+												<a href="http://outtolunchproductions.com/the-minimal-bond/">The Minimal Bond</a>
+												</li>
+										<li>
+												<a href="http://outtolunchproductions.com/showtime/">Showtime</a>
+												</li>
+							</ul>
+
+			
+			<h3>Writings</h3>
+			
+			<ul class="writings">
+										<li>
+							<a href="http://outtolunchproductions.com/about-the-new-design/">About the new design</a><span class="date"> : 08.20.2012</span>
+						</li>
+							</ul>
+			
+		</div>
+		
+		<div class="col grid_4 omega">		
+			<h3 class="call-to-action"><a href="&#x6d;&#x61;&#x69;&#108;&#116;&#111;&#58;&#99;&#x61;&#x72;&#116;&#x65;&#114;&#64;&#x6f;&#x75;&#x74;&#x74;&#111;&#108;&#x75;&#x6e;&#x63;&#x68;&#112;&#x72;&#x6f;&#100;&#117;&#x63;&#x74;&#105;&#111;&#x6e;&#115;&#x2e;&#x63;&#x6f;&#x6d;" class="call-to-action">Let's Work Together</a></h3>
+			
+			<p>My name is Carter Fort, and my business is solving difficult and interesting problems. If you have such a problem, you should <a href="&#x6d;&#x61;&#x69;&#108;&#116;&#111;&#58;&#99;&#x61;&#x72;&#116;&#x65;&#114;&#64;&#x6f;&#x75;&#x74;&#x74;&#111;&#108;&#x75;&#x6e;&#x63;&#x68;&#112;&#x72;&#x6f;&#100;&#117;&#x63;&#x74;&#105;&#111;&#x6e;&#115;&#x2e;&#x63;&#x6f;&#x6d;">get in touch</a>. <strong>I'm not currently accepting new clients</strong>, but I'd still love to hear from you.</p>
+			
+			<ul class="din contact-me">
+			<li><a href="&#x6d;&#x61;&#x69;&#108;&#116;&#111;&#58;&#99;&#x61;&#x72;&#116;&#x65;&#114;&#64;&#x6f;&#x75;&#x74;&#x74;&#111;&#108;&#x75;&#x6e;&#x63;&#x68;&#112;&#x72;&#x6f;&#100;&#117;&#x63;&#x74;&#105;&#111;&#x6e;&#115;&#x2e;&#x63;&#x6f;&#x6d;">&#x45;&#x6d;&#97;&#x69;&#108;</a></li>
+			<li><a href="http://www.twitter.com/carterfort">Twitter</a></li>
+			<li>412&#8211;589&#8211;9071</li>
+			</ul>
+		</div>
+		<div class="clr"></div>
+	</div>
+
+		<div class="bottom-logo">
+			<img src="http://outtolunchproductions.com/wp-content/themes/otl/images/grey-background-logo.png" alt="Out to Lunch Productions: Silly name, serious websites." class="col grid_4 inset_4"/>
+			<div class="clr"></div>
+		</div>
+
+</footer>	
+		
+			</body>
+	
+</html>
+<!-- Dynamic page generated in 0.157 seconds. -->
+<!-- File not cached! Super Cache Couldn't write to: wp-content/cache/supercache/outtolunchproductions.com/capturing-magic/23100166357b097ca8e0c75.90235415.tmp -->

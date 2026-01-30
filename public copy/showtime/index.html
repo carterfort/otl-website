@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<meta name="viewport" content="width = device-width, user-scalable = no" />
+		<title>Showtime | Out to Lunch Productions</title>
+		
+				
+		<!--[if lt IE 9]>
+		<script src="dist/html5shiv.js"></script>
+		<![endif]-->
+		
+		<link rel="stylesheet" href="http://outtolunchproductions.com/wp-content/themes/otl/style.css" type="text/css" media="screen" /><!-- Page stylesheet -->
+		<link rel="shortcut icon" href="http://outtolunchproductions.com/wp-content/themes/otl/favicon.ico" />
+		<script type="text/javascript" src="http://use.typekit.com/chx5mfm.js"></script>
+		<script type="text/javascript">try{Typekit.load();}catch(e){}</script>
+
+
+		<link rel="alternate" type="application/rss+xml" title="Out to Lunch Productions &raquo; Showtime Comments Feed" href="http://outtolunchproductions.com/showtime/feed/" />
+<script type='text/javascript' src='http://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js?ver=3.4.1'></script>
+<link rel='prev' title='The DailyDigi: Member Management' href='http://outtolunchproductions.com/the-dailydigi-member-management-software/' />
+<link rel='next' title='About the new design' href='http://outtolunchproductions.com/about-the-new-design/' />
+<link rel='shortlink' href='http://outtolunchproductions.com/?p=18' />
+
+<!-- All in One SEO Pack 1.6.14.6 by Michael Torbert of Semper Fi Web Design[183,232] -->
+<link rel="canonical" href="http://outtolunchproductions.com/showtime/" />
+<!-- /all in one seo pack -->
+	<style type="text/css">.recentcomments a{display:inline !important;padding:0 !important;margin:0 !important;}</style>
+		
+		<script src="http://outtolunchproductions.com/wp-content/themes/otl/scripts.js"></script>
+		<script type="text/javascript">
+		
+				</script>
+		
+
+	</head>
+	<body>
+	
+	
+		<header>
+		
+			<div class="wrapper">
+		
+				<a href="http://outtolunchproductions.com"><img src="http://outtolunchproductions.com/wp-content/themes/otl/images/logo.png" class="logo" alt="Out to Lunch Productions: Silly name. Serious websites." /></a>
+								
+			</div>
+			
+		</header>
+		<div class="clr"></div>		<section class="content">
+			<div class="wrapper">
+			
+									<article class="col grid_8 inset_2 alpha omega">
+				<h1>Showtime</h1>
+								<section class="page-content">
+					<h1>UPDATE &#8211; January 2014</h1>
+
+<p>I&#8217;m no longer actively maintaining this plugin. If you&#8217;re having trouble with it, I&#8217;m sorry, but I&#8217;m not able to devote the requisite time to it. My understanding is that other people are <a href="http://wordpress.org/support/plugin/showtime">adding new versions</a>.</p>
+
+<hr/>
+
+<p><a href="http://wordpress.org/extend/plugins/showtime/">Showtime</a> is a WordPress plugin for managing a repeating schedule, like one you would find on a radio station&#8217;s website. It&#8217;s also capable of displaying the current show (if one&#8217;s on) as well as the next scheduled show.</p>
+
+<h2>Feature list</h2>
+
+<ul>
+<li>Easily enter and maintain a weekly schedule of shows. </li>
+<li>Display your schedule on your site using template tags or shortcodes. </li>
+<li>Display the current and upcoming shows in a JavaScript widget anywhere on your site. </li>
+<li>Each show can have a URL and image attached to it. </li>
+</ul>
+
+<h4>Showtime&#8217;s main function is to display a rotating schedule that isn&#8217;t tied to any specific day. It isn&#8217;t really appropriate for use-cases where a scheduled event needs to correspond to a specific date.</h4>
+
+<h2>Changelog</h2>
+
+<p>Showtime is currently in its third version (3.0). It&#8217;s a ground-up rewrite of the buggy, hacky, unsecure (insecure?) 2.0, which was not a great improvement on the 1.0. The long and short of it is that I wrote the first version when I was a much more immature programmer, and I decided to throw out the crappy old code and replace it with something much cleaner and easy to maintain.</p>
+
+<p>There were easy bug fixes, like using <code>wp-enqueue</code> to load jQuery (I&#8217;m embarrassed to admit that, yes, I had <em>hardcoded</em> jQuery into the 2.0) or understanding the difference between <code>echo</code> inside a PHP function and <code>return</code>, which caused all page content to appear below the shortcode output, no matter where on the page the shortcode was.</p>
+
+<p><strong>Example of better coding</strong>: Here&#8217;s the old method for displaying the current show:</p>
+
+<blockquote>
+  <ol>
+  <li>Get all the shows from the database. Sort them by time and return HTML output in the form of an unordered list with start and end unix timestamps saved in custom attributes. </li>
+  <li>Add this \&lt;ul&#62; to the DOM somewhere. Hide it. </li>
+  <li>Using jQuery, check the timestamps attributes of each list item until it finds one that starts before the current time and ends after it.</li>
+  <li>Get the next list item as well. (If there is no next item, grab the first one)</li>
+  <li>Copy the HTML of these \&lt;li&#62;s into the appropriate DIV in the DOM. </li>
+  <li>Every 30 seconds, repeat. </li>
+  </ol>
+</blockquote>
+
+<p>Here&#8217;s how it works now:</p>
+
+<blockquote>
+  <ol>
+  <li>Using a single MySQL call, get the current and next shows. Return a JSON object. </li>
+  <li>Parse the JSON object and display the information appropriately. </li>
+  <li>Since the process is much, <em>much</em> simpler, it can be repeated every 10 seconds without needing to worry about resource consumption. </li>
+  </ol>
+</blockquote>
+
+<p>Another example of streamlining (and thereby improving maintainability) was the shortcode that displays the static list of the entire schedule. Previously, I was using time ranges to define the start day, which required grabbing all of the scheduled shows and then checking them against a series of timestamps (which, given the nature of the way the schedule is rotated, were not always lining up with reality). For 3.0, I added a <code>dayOfTheWeek</code> column to the database table and it retrieves the list from a <code>$daysOfTheWeek</code> array.</p>
+
+<p>Such a simple solution, for whatever reason, escaped me when I first wrote the plugin.</p>
+
+<p>You can <a href="http://wordpress.org/extend/plugins/showtime/">download Showtime from the WordPress Plugin Repository</a>. Feel free to leave <a href="http://wordpress.org/support/plugin/showtime">suggestions/complaints in the support forum</a>, or just <a href="mailto:carter@outtolunchproductions.com">get in touch</a>.</p>
+				</section>
+			</article>
+			<div class="clr"></div>
+			
+						
+			</div>
+		</section>
+<div class="clr"></div>
+<div class="divider"></div>
+<footer>
+	<div class="wrapper">
+	
+
+			
+		<div class="col grid_3 suffix_1 front-list alpha">
+			<h3>Some things I&#8217;ve built</h3>
+		
+			<ul class="portfolio">
+										<li><a href="http://outtolunchproductions.com/capturing-magic/">Capturing Magic iOS Apps</a></li>
+										<li><a href="http://outtolunchproductions.com/the-dailydigi-member-management-software/">The DailyDigi: Member Management</a></li>
+										<li><a href="http://outtolunchproductions.com/the-dailydigi-ios-app/">The DailyDigi iOS App</a></li>
+										<li><a href="http://outtolunchproductions.com/teclas-k-9-academy/">Tecla&#8217;s K-9 Academy</a></li>
+										<li><a href="http://outtolunchproductions.com/elk-house/">Elk House</a></li>
+										<li><a href="http://outtolunchproductions.com/beebebrahm/">Beebe/Brahm</a></li>
+							</ul>
+					
+
+				<h3 class="call-to-action"><a href="http://outtolunchproductions.com" class="call-to-action">Back to Portfolio</a></h3>
+			
+						
+			&nbsp;
+		</div>
+		
+		
+		
+		<div class="col grid_3 suffix_1 front-list">
+		
+		<h3>Pet projects</h3>
+			
+			<ul class="pet-projects">
+										<li>
+												<a href="http://outtolunchproductions.com/the-minimal-bond/">The Minimal Bond</a>
+												</li>
+										<li>
+												<a href="http://outtolunchproductions.com/showtime/">Showtime</a>
+												</li>
+							</ul>
+
+			
+			<h3>Writings</h3>
+			
+			<ul class="writings">
+										<li>
+							<a href="http://outtolunchproductions.com/about-the-new-design/">About the new design</a><span class="date"> : 08.20.2012</span>
+						</li>
+							</ul>
+			
+		</div>
+		
+		<div class="col grid_4 omega">		
+			<h3 class="call-to-action"><a href="&#x6d;&#x61;&#x69;&#108;&#116;&#111;&#58;&#99;&#x61;&#x72;&#116;&#x65;&#114;&#64;&#x6f;&#x75;&#x74;&#x74;&#111;&#108;&#x75;&#x6e;&#x63;&#x68;&#112;&#x72;&#x6f;&#100;&#117;&#x63;&#x74;&#105;&#111;&#x6e;&#115;&#x2e;&#x63;&#x6f;&#x6d;" class="call-to-action">Let's Work Together</a></h3>
+			
+			<p>My name is Carter Fort, and my business is solving difficult and interesting problems. If you have such a problem, you should <a href="&#x6d;&#x61;&#x69;&#108;&#116;&#111;&#58;&#99;&#x61;&#x72;&#116;&#x65;&#114;&#64;&#x6f;&#x75;&#x74;&#x74;&#111;&#108;&#x75;&#x6e;&#x63;&#x68;&#112;&#x72;&#x6f;&#100;&#117;&#x63;&#x74;&#105;&#111;&#x6e;&#115;&#x2e;&#x63;&#x6f;&#x6d;">get in touch</a>. <strong>I'm not currently accepting new clients</strong>, but I'd still love to hear from you.</p>
+			
+			<ul class="din contact-me">
+			<li><a href="&#x6d;&#x61;&#x69;&#108;&#116;&#111;&#58;&#99;&#x61;&#x72;&#116;&#x65;&#114;&#64;&#x6f;&#x75;&#x74;&#x74;&#111;&#108;&#x75;&#x6e;&#x63;&#x68;&#112;&#x72;&#x6f;&#100;&#117;&#x63;&#x74;&#105;&#111;&#x6e;&#115;&#x2e;&#x63;&#x6f;&#x6d;">&#x45;&#x6d;&#97;&#x69;&#108;</a></li>
+			<li><a href="http://www.twitter.com/carterfort">Twitter</a></li>
+			<li>412&#8211;589&#8211;9071</li>
+			</ul>
+		</div>
+		<div class="clr"></div>
+	</div>
+
+		<div class="bottom-logo">
+			<img src="http://outtolunchproductions.com/wp-content/themes/otl/images/grey-background-logo.png" alt="Out to Lunch Productions: Silly name, serious websites." class="col grid_4 inset_4"/>
+			<div class="clr"></div>
+		</div>
+
+</footer>	
+		
+			</body>
+	
+</html>
+<!-- Dynamic page generated in 0.157 seconds. -->
+<!-- File not cached! Super Cache Couldn't write to: wp-content/cache/supercache/outtolunchproductions.com/showtime/7912419257b097cd230270.13684000.tmp -->
